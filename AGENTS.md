@@ -2,7 +2,7 @@
 
 You must follow the Solid Systems Standards on every task in this repository (and in every project when this file is loaded as global rules).
 
-**Source of truth:** https://github.com/chadbergndsu/solid-systems-standards (v1.5 — 2026-08-04)
+**Source of truth:** https://github.com/chadbergndsu/solid-systems-standards (v1.6 — 2026-08-10)
 
 This file embeds the full standards so agents enforce them without needing network access.
 
@@ -23,6 +23,7 @@ Reliable, maintainable, secure systems that scale with the business and don't cr
 5. **Observability is required** — If you can't see it failing, it will fail silently. Fix silent failures.
 6. **Document the non-obvious** — Future you will thank present you.
 7. **Security is not optional** — Auth fail-closed in production. RBAC on sensitive operations. No security theater.
+8. **Verify against source before planning or building** — READMEs, wikis, and prior docs can be stale or incomplete. Before estimating cost/scope or writing new code, check the actual implementation (code, schema, running system) — confirm the capability doesn't already exist, and confirm docs match reality before acting on them. See `docs/verify-against-source.md` for a worked example.
 
 ---
 
@@ -283,12 +284,24 @@ Copy `templates/ci-node.yml` into new projects as `.github/workflows/ci.yml`. Pr
 
 ---
 
+
+## Starting a new system
+
+Use the **new-system** skill (`/new-system <slug> — <purpose>`) or:
+
+```bash
+bash ~/solid-systems-standards/scripts/new-system.sh --slug my-app --purpose "…"
+```
+
+Baseline first (private repo, AGENTS.md, CI, health, Vercel). Product work only after green `npm run ci`.
+
 ## Process
 
 - Conventional commits preferred (or clear, consistent messages)
 - Architecture Decision Records (ADRs) for non-obvious choices → `/docs/adr`
 - Update the [solid-systems-standards](https://github.com/chadbergndsu/solid-systems-standards) repo when you learn something that should apply to all future systems
 - Security lessons from any product (e.g. FloorPath auth/money review) land here first, then sync outward
+- Process lessons (e.g. Beacon kiosk/badge hardware planning — see `docs/verify-against-source.md`) land here too, not just security
 
 ---
 
@@ -300,5 +313,5 @@ Follow this checklist on every project. It keeps technical debt low, protects ow
 
 ---
 
-*Solid Systems Standards v1.5 — 2026-08-04*
+*Solid Systems Standards v1.6 — 2026-08-10*
 *Global Grok path: `~/.grok/AGENTS.md` · Project path: `<repo>/AGENTS.md`*
